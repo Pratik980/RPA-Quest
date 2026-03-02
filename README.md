@@ -1,234 +1,252 @@
 # Quest RPA Automation - Complete Guide
 
 ## Overview
-This project contains 4 quests for RPA (Robotic Process Automation) using Node.js:
 
-1. **Quest 1**: Windows RPA Crawling - Extract PDFs from websites
-2. **Quest 2**: PDF Merging - Combine multiple PDFs into one
+This project contains 4 automated RPA (Robotic Process Automation) quests using Node.js:
+
+1. **Quest 1**: Windows RPA Crawling - Download academic PDFs from arXiv.org
+2. **Quest 2**: PDF Merging - Combine multiple PDFs into a single document
 3. **Quest 3**: PDF Translation - Convert Korean PDFs to English
-4. **Quest 4**: Linux Web Crawling - Extract data from websites
+4. **Quest 4**: Linux Web Crawling - Extract book data from books.toscrape.com
 
-## Requirements
+## System Requirements
 
-- Node.js 16+ (https://nodejs.org/)
-- npm (comes with Node.js)
-- Windows or Linux OS
-- Puppeteer (automatically downloads Chromium)
+- **Node.js**: 16 or higher ([Download](https://nodejs.org/))
+- **npm**: Included with Node.js
+- **OS**: Windows or Linux
+- **Disk Space**: ~150MB for Chromium and dependencies
+- **Internet**: Required for arXiv and translation API access
 
 ## Installation
 
-1. **Install Dependencies**
+### Quick Setup
+
 ```bash
 npm install
 ```
 
-This installs:
-- `puppeteer` - Browser automation
-- `pdf-lib` - PDF manipulation
-- `pdfkit` - PDF generation
-- `pdf-parse` - PDF text extraction
-- `axios` - HTTP requests
-- `google-translate-api-x` - Translation API
+This installs all required dependencies:
 
-2. **Add Korean PDF (for Quest 3)**
-Place your Korean PDF file in the `input/` folder as `korean_document_clear.pdf`
+| Package | Purpose |
+|---------|---------|
+| `puppeteer` | Browser automation and web scraping |
+| `pdf-lib` | PDF manipulation and creation |
+| `pdfkit` | PDF document generation |
+| `pdf-parse` | Extract text from PDF files |
+| `axios` | HTTP client for API requests |
+| `google-translate-api-x` | Translation API client |
+| `dotenv` | Environment variable management |
 
-## Running Individual Quests
+### Prepare Input Files
 
-### Quest 1: Windows RPA Crawling
+For **Quest 3** (PDF Translation), place a Korean PDF in the `input/` folder:
+```
+input/
+└── korean_document_clear.pdf    (your Korean PDF file)
+```
+
+## Running the Quests
+
+### Individual Quests
+
+#### Quest 1: Windows RPA Crawling
 ```bash
 npm run quest1
 ```
-- Launches browser with Puppeteer
-- Crawls arXiv.org for academic PDFs
+- Launches a headless browser using Puppeteer
+- Crawls arXiv.org for academic papers
 - Downloads 2 real PDF files in parallel
-- **Target**: ≤16 seconds
-- **Output**: Downloaded files in `downloads/quest1/`
+- **Expected Runtime**: 3-5 seconds (max 16 seconds)
+- **Output**: PDF files saved to `downloads/quest1/`
 
-### Quest 2: PDF Merging
+#### Quest 2: PDF Merging
 ```bash
 npm run quest2
 ```
-- Merges the 2 PDFs from Quest 1
-- Combines them into one document
-- **Target**: <1 second
-- **Output**: `downloads/quest2/merged-output.pdf`
+- Merges the 2 PDFs downloaded from Quest 1
+- Creates a single combined PDF document
+- **Expected Runtime**: 0.2-0.4 seconds (max 1 second)
+- **Output**: `downloads/quest2/merged-output.pdf` (~69 pages)
 
-### Quest 3: Korean to English Translation
+#### Quest 3: Korean to English Translation
 ```bash
 npm run quest3
 ```
-- Reads Korean PDF from `input/` folder
-- Extracts text from the PDF
-- Translates to English using Google Translate API
-- Generates new translated PDF
-- **Target**: <5 seconds
+- Reads the Korean PDF from `input/` folder
+- Extracts text content using PDF parsing
+- Translates to English via Google Translate API
+- Generates a new PDF with translated text
+- **Expected Runtime**: 0.6-1.5 seconds (max 5 seconds)
 - **Output**: `downloads/quest3/translated-output.pdf`
 
-### Quest 4: Linux Web Crawling
+#### Quest 4: Linux Web Crawling
 ```bash
 npm run quest4
 ```
-- Uses Puppeteer to crawl books.toscrape.com
-- Extracts book data (title, price, rating, availability)
-- Saves as JSON and CSV
-- **Target**: <10 seconds
-- **Output**: `downloads/quest4/crawled-data.json` and `.csv`
+- Crawls books.toscrape.com using Puppeteer
+- Extracts book data: title, price, rating, availability
+- Exports data in JSON and CSV formats
+- **Expected Runtime**: 3-4 seconds (max 10 seconds)
+- **Output**: `downloads/quest4/crawled-data.json` and `crawled-data.csv` (20 items)
 
-## Run All Quests
+### Run All Quests
 
-To run all 4 quests sequentially: and scripts
-├── README.md                 # This file
-├── .gitignore               # Git ignore rules
-├── input/                   # Input files
-│   └── korean_document_clear.pdf  # Korean PDF for translation
-├── quests/
-│   ├── quest1-windows-crawl.js      # Windows RPA (arXiv crawler)
-│   ├── quest2-pdf-merge.js           # PDF merging
-│   ├── quest3-pdf-translation.js     # PDF translation
-│   └── quest4-linux-crawl.js         # Linux web crawling
-└── downloads/               # Output directory (generated)
-    ├── quest1/             # Downloaded PDFs from arXiv
-    ├── quest2/             # Merged PDF
-    ├── quest3/             # Translated PDF
-    └── quest4/             # Crawled book data (JSON + CSV)     # This file
-├── quests/
-│   ├── quest1-windows-crawl.js      # Windows RPA
-│   ├── quest2-pdf-merge.js           # PDF merging
-│   ├── quest3-pdf-translation.js     # PDF translation
-│   └── quest4-linux-crawl.js         # Linux crawling
-├── downloads/               # Output directory
-│   ├── quest1/             # Downloaded files
-│   ├── quest2/             # Merged PDFs
-│   ├── quest3/             # Translated PDFs
-│   └── quest4/             # Crawled data
-└── samples/                 # Sample input files
-    ├── korean-sample.pdf
-    ├── sample-10pages.pdf
-    └── sample-3pages.pdf
-```
-
-## Customization
-
-### Replace Sample Data
-To use your own files:
-Quest 1 - Change search query or download count:
-```bash
-# Set environment variables
-QUEST1_SEARCH_QUERY="machine learning" npm run quest1
-QUEST1_MAX_DOWNLOADS=5 npm run quest1
-```
-
-### Quest 3 - Use different Korean PDF:
-Place your Korean PDF in `input/korean_document_clear.pdf`, or modify the path in quest3-pdf-translation.js
-
-### Quest 4 - Change target website:
-```bash
-QUEST4_TARGET_URL="https://example.com" npm run quest4
-## Performance Tips
-
-### Optimize Crawling Speed:
-1. Reduce timeouts (adjust `waitUntil` parameter)
-2. Use headless mode for Quest 4
-3. Parallelize multiple page requests
-4. Cache downloaded files
-
-### Example Optimization:
-```javascript
-// Faster navigation
-await page.goto(url, {
-  waitUntil: 'domcontentloaded',  // Instead of 'networkidle2'
-  timeout: 15000
-});
-```
-
-## Troubleshooting
-
-### Puppeteer Installation Issues
-```bash
-# Clear npm cache
-npm cache clean --force
-
-# Reinstall packages
-rm -rf node_modules
-npm install
-```
-
-### Permission Issues on Linux
-```bash
-# Run with sudo
-sudo npm install
-
-# Or fix permissions
-sudo chown -R $USER:$USER .
-```
-
-### Chromium Download Issues
-```bash
-# Set Puppeteer to skip download
-PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true npm install
-
-# Download manually
-npx puppeteer install
-```
-
-## Output Files
-
-All output files are saved in the `downloads/` directory:
-
-- **Quest 1**: `downloads/quest1/` - Downloaded PDFs
-- **Quest 2**: `downloads/quest2/merged-output.pdf` - Combined PDF
-- **Quest 3**: `downloads/quest3/translated-output.pdf` - Translated PDF
-- **Quest 4**: `downloads/quest4/crawled-data.json` - Extracted data
-
-## Testing
-
-To test all quests sequentially:
-```bash
-npm run quest1 && npm run quest2 && npm run quest3 && npm run quest4
-```
-
-## Dependencies Information
-
-| Package | Purpose | Version |
-|---------|---------|---------|*.pdf` - Real academic PDFs from arXiv
-- **Quest 2**: `downloads/quest2/merged-output.pdf` - Combined PDF (~69 pages)
-- **Quest 3**: `downloads/quest3/translated-output.pdf` - English translation
-- **Quest 4**: `downloads/quest4/crawled-data.json` & `.csv` - Book data (20 items)
-
-## Testing
-
-To clean and run all quests:
+Execute all 4 quests in sequence with a banner and summary:
 ```bash
 npm run demo
 ```
 
-To test individual quests:
+This command:
+1. Cleans previous outputs
+2. Displays a banner
+3. Runs quest1 → quest2 → quest3 → quest4
+4. Shows a summary report
+
+**Expected Total Runtime**: ~9 seconds
+
+Alternative command to run just the quests (without banner/summary):
 ```bash
-npm run quest1  # Download PDFs from arXiv
-npm run quest2  # Merge PDFs
-npm run quest3  # Translate Korean PDF
-npm run quest4  # Crawl book website
-When adapting for actual use:
-google-translate-api-x | Translation API | ^10.7.2 |
-| dotenv | Environment variables | ^16.3.1 |
+npm run all
+```
+
+## Project Structure
+
+```
+RPA-QUEST/
+├── package.json                    # Dependencies and scripts
+├── README.md                        # This file
+├── .gitignore                       # Git ignore rules
+├── input/
+│   └── korean_document_clear.pdf    # Input Korean PDF for Quest 3
+├── quests/
+│   ├── banner.js                    # Demo banner
+│   ├── summary.js                   # Performance summary
+│   ├── quest1-windows-crawl.js      # Quest 1: Download PDFs from arXiv
+│   ├── quest2-pdf-merge.js          # Quest 2: Merge PDFs
+│   ├── quest3-pdf-translation.js    # Quest 3: Translate Korean PDF
+│   └── quest4-linux-crawl.js        # Quest 4: Scrape book data
+└── downloads/                       # Output directory (auto-created)
+    ├── quest1/                      # Downloaded PDFs from arXiv
+    ├── quest2/                      # Merged PDF
+    ├── quest3/                      # Translated PDF
+    └── quest4/                      # Crawled book data (JSON + CSV)
+```
+
+## Customization
+
+### Quest 1: Modify PDF Search and Download Count
+
+```bash
+# Download from a different search query
+QUEST1_SEARCH_QUERY="machine learning" npm run quest1
+
+# Change number of PDFs to download
+QUEST1_MAX_DOWNLOADS=5 npm run quest1
+
+# Combine options
+QUEST1_SEARCH_QUERY="neural networks" QUEST1_MAX_DOWNLOADS=3 npm run quest1
+```
+
+### Quest 2: Merge Custom PDFs
+
+Edit `quests/quest2-pdf-merge.js` to specify your own PDF paths.
+
+### Quest 3: Use Different Korean PDF
+
+Replace the file at `input/korean_document_clear.pdf`, or edit `quests/quest3-pdf-translation.js` to point to a different path.
+
+### Quest 4: Crawl Different Website
+
+```bash
+QUEST4_TARGET_URL="https://example.com" npm run quest4
+```
+
+Edit `quests/quest4-linux-crawl.js` to customize the selectors and fields.
+
+## Troubleshooting
+
+### Puppeteer/Chromium Issues
+
+**Clear npm cache and reinstall**:
+```bash
+npm cache clean --force
+rm -rf node_modules package-lock.json
+npm install
+```
+
+**Manual Chromium download**:
+```bash
+npx puppeteer install
+```
+
+**Skip Chromium download during installation**:
+```bash
+PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true npm install
+npx puppeteer install
+```
+
+### Permission Issues on Linux
+
+```bash
+# Install with correct permissions
+sudo npm install
+
+# Or fix ownership
+sudo chown -R $USER:$USER .
+```
+
+### Translation API Rate Limits
+
+If you get rate limit errors on Quest 3:
+- Wait a few minutes before running again
+- Consider adding delays between translation batches in the code
+
+## Performance Optimization
+
+### Tips for Faster Execution
+
+1. **Reduce Navigation Timeouts**: Change `waitUntil` from `'networkidle2'` to `'domcontentloaded'`
+2. **Parallel Downloads**: Increase concurrent downloads in Quest 1
+3. **Headless Mode**: Ensure Chromium runs headless for Quest 4
+4. **Cache Files**: Avoid re-downloading if files already exist
+
+### Example Optimization (Quest 1):
+```javascript
+// Faster page loads
+await page.goto(url, {
+  waitUntil: 'domcontentloaded',  // Loads faster than 'networkidle2'
+  timeout: 15000
+});
+```
+
+## Output Files
+
+All results are saved in the `downloads/` directory:
+
+- **Quest 1**: Academic PDFs from arXiv (2 files, real academic papers)
+- **Quest 2**: `merged-output.pdf` (merged document, ~69 pages)
+- **Quest 3**: `translated-output.pdf` (Korean text translated to English)
+- **Quest 4**: `crawled-data.json` and `crawled-data.csv` (20 books with metadata)
 
 ## Real Data Sources
 
-This project uses real, public data sources:
+This project demonstrates RPA with real, publicly available data:
 
-1. **Quest 1**: arXiv.org - Academic papers repository
-2. **Quest 2**: Uses PDFs from Quest 1
-3. **Quest 3**: Google Translate API for real translation
-4. **Quest 4**: books.toscrape.com - Sample e-commerce site
+- **Quest 1**: [arXiv.org](https://arxiv.org/) - Free academic papers
+- **Quest 2**: Uses PDFs from Quest 1
+- **Quest 3**: [Google Translate API](https://cloud.google.com/translate) - Real translation service
+- **Quest 4**: [books.toscrape.com](http://books.toscrape.com/) - Sample e-commerce website
 
-## Performance Targets
+## Performance Summary
 
-- **Quest 1**: ≤16 seconds (typically 3-5 seconds)
-- **Quest 2**: <1 second (typically 0.2-0.4s)
-- **Quest 3**: <5 seconds (typically 0.6-1.5s)
-- **Quest 4**: <10 seconds (typically 3-4s)
-- **Total Demo**: ~9 seconds for all 4 quests
+| Quest | Expected Time | Max Target | Output |
+|-------|----------------|-----------|--------|
+| Quest 1 | 3-5 sec | 16 sec | 2 PDFs |
+| Quest 2 | 0.2-0.4 sec | 1 sec | 1 PDF |
+| Quest 3 | 0.6-1.5 sec | 5 sec | 1 PDF |
+| Quest 4 | 3-4 sec | 10 sec | JSON + CSV |
+| **Total** | **~9 sec** | N/A | **All outputs** |
+
 ## Support
 
-For issues or questions, contact: recruiting@mufin.co.kr
+For questions or issues, contact: recruiting@mufin.co.kr
