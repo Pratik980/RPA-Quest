@@ -1,0 +1,11 @@
+node_modules/
+downloads/
+samples/
+*.log
+.env
+.DS_Store
+.vscode/
+dist/
+build/
+.npm-cache/
+credentials.json

@@ -1,0 +1,33 @@
+{
+  "name": "quest-rpa-automation",
+  "version": "1.0.0",
+  "description": "RPA Quest tasks - PDF extraction, merging, and translation",
+  "main": "index.js",
+  "scripts": {
+    "clean": "node -e \"const fs=require('fs');try{fs.rmSync('downloads',{recursive:true,force:true});}catch(e){}fs.mkdirSync('downloads',{recursive:true});console.log('Clean complete');\"",
+    "banner": "node quests/banner.js",
+    "quest1": "node quests/quest1-windows-crawl.js",
+    "quest2": "node quests/quest2-pdf-merge.js",
+    "quest3": "node quests/quest3-pdf-translation.js",
+    "quest4": "node quests/quest4-linux-crawl.js",
+    "summary": "node quests/summary.js",
+    "all": "npm run quest1 && npm run quest2 && npm run quest3 && npm run quest4",
+    "demo": "npm run clean && npm run banner && npm run all && npm run summary"
+  },
+  "keywords": [
+    "rpa",
+    "automation",
+    "pdf"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.6.0",
+    "dotenv": "^16.3.1",
+    "google-translate-api-x": "^10.7.2",
+    "pdf-lib": "^1.17.1",
+    "pdf-parse": "^1.1.1",
+    "pdfkit": "^0.13.0",
+    "puppeteer": "^21.0.0"
+  }
+}
